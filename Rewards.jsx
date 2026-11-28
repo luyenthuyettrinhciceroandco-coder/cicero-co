@@ -1,0 +1,4 @@
+import React,{useState} from "react";
+import PageTitle from "../components/PageTitle";
+const gifts=[["🎨","Bộ sticker Cicero","Vật phẩm trang trí hồ sơ"],["📚","Sổ tay thuyết trình","Tài liệu luyện tập"],["🌟","Huy hiệu Tỏa sáng","Huy hiệu thành tích"]];
+export default function Rewards(){const [claimed,setClaimed]=useState([]);return <div><PageTitle title="Góc đổi quà" subtitle="Những món quà nhỏ dành cho hành trình nỗ lực."/><div className="reward-grid">{gifts.map((g,i)=><article className="reward-card" key={g[1]}><div>{g[0]}</div><h3>{g[1]}</h3><p>{g[2]}</p><button className="button button-soft" onClick={()=>setClaimed(v=>v.includes(i)?v:[...v,i])}>{claimed.includes(i)?"Đã lưu quan tâm":"Quan tâm phần quà"}</button></article>)}</div><p className="muted small-note">Đây là danh mục giới thiệu; đổi quà bằng điểm sẽ chỉ hoạt động khi có số dư và hệ thống giao dịch backend.</p></div>}

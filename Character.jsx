@@ -1,0 +1,3 @@
+import React from "react";
+import PageTitle from "../components/PageTitle";
+export default function Character(){return <div><PageTitle title="Người bạn đồng hành" subtitle="Chọn một nhân vật để tiếp thêm niềm vui trong hành trình học tập."/><div className="character-grid">{[["🐮","Miu Sữa","Người bạn dịu dàng luôn cổ vũ bạn."],["⭐","Sao Nhỏ","Luôn nhắc bạn tỏa sáng theo cách riêng."],["🌙","Trăng Non","Người bạn bình tĩnh, giúp bạn luyện tập từng bước."]].map(x=><article className="character-card" key={x[1]}><div>{x[0]}</div><h2>{x[1]}</h2><p>{x[2]}</p><span className="coming-soon">Tùy chỉnh nhân vật sẽ sớm mở</span></article>)}</div></div>}

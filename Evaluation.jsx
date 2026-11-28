@@ -1,0 +1,14 @@
+import React,{useState} from "react";
+import {Link} from "react-router-dom";
+import {LockKeyhole,ArrowRight,ClipboardCheck,Sparkles,LoaderCircle} from "lucide-react";
+import PageTitle from "../components/PageTitle";
+import {evaluateTranscript} from "../services/ai";
+export default function Evaluation(){
+ const [transcript,setTranscript]=useState(""); const [title,setTitle]=useState("Bài thuyết trình của tôi"); const [busy,setBusy]=useState(false); const [result,setResult]=useState(null); const [error,setError]=useState("");
+ async function run(e){e.preventDefault();setError("");setResult(null);setBusy(true);try{setResult(await evaluateTranscript({transcript,title}));}catch(err){setError(err.message);}finally{setBusy(false);}}
+ return <div><PageTitle title="Đánh giá bài thuyết trình" subtitle="Nhận phản hồi có căn cứ từ bản chép lời, không tự tạo điểm số."/>
+ <form className="soft-card form-card" onSubmit={run}><label className="field-label">Tên bài luyện<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={120}/></label><label className="field-label">Bản chép lời<textarea rows={9} value={transcript} onChange={e=>setTranscript(e.target.value)} placeholder="Dán bản chép lời tiếng Việt (tối thiểu 80 ký tự)…" required/></label><button className="button button-primary full" disabled={busy||transcript.trim().length<80}>{busy?<><LoaderCircle size={16}/> Đang phân tích…</>:<><Sparkles size={16}/> Phân tích bằng AI</>}</button><p className="muted">AI hiện đánh giá nội dung, cấu trúc, logic, độ rõ ràng qua văn bản. Ánh mắt, tư thế, cử chỉ và chất lượng âm thanh cần mô hình thị giác/âm thanh riêng, chưa được chấm ở bước này.</p></form>
+ {error&&<p className="inline-error">{error}</p>}
+ {result&&<section className="soft-card" style={{marginTop:18}}><h2>Kết quả phân tích</h2><div className="score-hero"><strong>{result.overall_score ?? "—"}</strong><span>/100</span></div><p>{result.summary}</p><h3>Chi tiết tiêu chí</h3><div className="result-grid">{Object.entries(result.rubric||{}).map(([k,v])=><article className="result-item" key={k}><b>{({content_logic:"Nội dung & logic",clarity:"Độ rõ ràng",structure:"Cấu trúc",filler_words:"Từ đệm"})[k]||k}</b><strong>{v.score ?? "—"}/100</strong><p>{v.comment}</p></article>)}</div><h3>Điểm mạnh</h3><ul>{(result.strengths||[]).map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Cần cải thiện</h3><ul>{(result.improvements||[]).map((x,i)=><li key={i}>{x}</li>)}</ul><h3>Giới hạn phân tích</h3><ul>{(result.limitations||[]).map((x,i)=><li key={i}>{x}</li>)}</ul><small className="muted">Mô hình: {result.model}. Phạm vi: phân tích bản chép lời.</small></section>}
+ <div className="ai-honesty"><LockKeyhole size={18}/><div><b>Bảo vệ dữ liệu</b><p>Bản chép lời được gửi tới Edge Function sau khi đăng nhập. API key AI chỉ lưu ở máy chủ, không đưa vào mã frontend.</p></div></div><Link to="/practice" className="button button-soft">Đến không gian luyện tập <ArrowRight size={16}/></Link></div>
+}

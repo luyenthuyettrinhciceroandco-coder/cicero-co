@@ -1,0 +1,3 @@
+import React from "react";
+import PageTitle from "../components/PageTitle";
+export default function Leaderboard(){return <div><PageTitle title="Bảng xếp hạng" subtitle="Ghi nhận nỗ lực và những bước tiến của cộng đồng."/><div className="empty-state soft-card"><div className="empty-illustration">🏅</div><h2>Bảng xếp hạng cộng đồng</h2><p>Bảng xếp hạng toàn bộ người dùng sẽ hiển thị sau khi bật đăng nhập và cơ sở dữ liệu dùng chung. Điểm số không được tự tạo từ dữ liệu mẫu.</p></div></div>}
